@@ -1,0 +1,76 @@
+{
+  "defaults": {
+    "size": 5.8,
+    "style": "neat",
+    "color": "#162f43"
+  },
+  "pages": [
+    {
+      "page": 1,
+      "writes": [
+        {
+          "id": "heading",
+          "x": 105,
+          "y": 19,
+          "align": "center",
+          "size": 7.2,
+          "text": "数学公式与书写"
+        },
+        {
+          "id": "derivative",
+          "x": 21,
+          "y": 46,
+          "text": "若 $f(x)=x^2$，则 $f'(x)=2x$。"
+        },
+        {
+          "id": "integral",
+          "x": 30,
+          "y": 68,
+          "latex": "\\int_a^b f(x)\\,dx=F(b)-F(a)"
+        },
+        {
+          "id": "limit",
+          "x": 30,
+          "y": 101,
+          "latex": "\\lim_{x\\to0}\\frac{\\sin x}{x}=1"
+        },
+        {
+          "id": "sum",
+          "x": 30,
+          "y": 135,
+          "latex": "\\sum_{i=1}^n i=\\frac{n(n+1)}{2}"
+        },
+        {
+          "id": "matrix",
+          "x": 30,
+          "y": 172,
+          "latex": "A=\\begin{pmatrix}a&b\\\\c&d\\end{pmatrix},\\quad A^T=\\begin{pmatrix}a&c\\\\b&d\\end{pmatrix}"
+        },
+        {
+          "id": "vector",
+          "x": 30,
+          "y": 210,
+          "latex": "\\vec{F}=m\\vec{a},\\qquad v=\\sqrt{v_x^2+v_y^2}"
+        },
+        {
+          "id": "sentence",
+          "x": 21,
+          "y": 247,
+          "max_width": 165,
+          "content": [
+            "当 ",
+            {
+              "latex": "x>0"
+            },
+            " 时，函数 ",
+            {
+              "latex": "f(x)=\\frac{1}{x}",
+              "color": "#ad422b"
+            },
+            " 单调递减。"
+          ]
+        }
+      ]
+    }
+  ]
+}

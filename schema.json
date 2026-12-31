@@ -1,0 +1,405 @@
+{
+  "type": "object",
+  "properties": {
+    "version": {
+      "const": "1.0",
+      "type": "string"
+    },
+    "model": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 80,
+      "description": "本地模型名。默认使用已加载的模型、INKSTONE_MODEL 或 default。"
+    },
+    "allow_estimates": {
+      "type": "boolean"
+    },
+    "samples": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 96
+      },
+      "minItems": 1,
+      "maxItems": 12
+    },
+    "use_personal": {
+      "type": "boolean"
+    },
+    "unit": {
+      "type": "string",
+      "enum": [
+        "mm",
+        "pt"
+      ]
+    },
+    "background": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4096,
+      "description": "本地 PDF 路径，默认使用白纸"
+    },
+    "paper": {
+      "type": "object",
+      "properties": {
+        "width": {
+          "type": "number",
+          "minimum": 10,
+          "maximum": 3500
+        },
+        "height": {
+          "type": "number",
+          "minimum": 10,
+          "maximum": 3500
+        }
+      },
+      "required": [
+        "width",
+        "height"
+      ],
+      "additionalProperties": false
+    },
+    "defaults": {
+      "type": "object",
+      "properties": {
+        "size": {
+          "type": "number",
+          "minimum": 0.55,
+          "maximum": 160,
+          "description": "名义字高，默认 5 mm"
+        },
+        "color": {
+          "type": "string",
+          "pattern": "^#[0-9a-fA-F]{6}$"
+        },
+        "style": {
+          "type": "string",
+          "enum": [
+            "natural",
+            "neat",
+            "lively"
+          ]
+        },
+        "pen_width": {
+          "type": "number",
+          "minimum": 0.025,
+          "maximum": 8,
+          "description": "名义笔宽，单位同 size"
+        },
+        "variation": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1.6
+        },
+        "spacing": {
+          "type": "number",
+          "minimum": -0.1,
+          "maximum": 0.4
+        },
+        "latin_spacing": {
+          "type": "number",
+          "minimum": -0.06,
+          "maximum": 0.18
+        },
+        "line_height": {
+          "type": "number",
+          "minimum": 1,
+          "maximum": 5,
+          "description": "行内轴线间隔的最小字号倍数"
+        },
+        "wrap": {
+          "type": "boolean"
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "seed": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4294967295
+    },
+    "pages": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "page": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 150
+          },
+          "writes": {
+            "type": "array",
+            "items": {
+              "oneOf": [
+                {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 80,
+                      "pattern": "^[^\\s\\u0000-\\u001f]+$"
+                    },
+                    "x": {
+                      "type": "number",
+                      "minimum": -8000,
+                      "maximum": 8000
+                    },
+                    "y": {
+                      "type": "number",
+                      "minimum": -8000,
+                      "maximum": 8000
+                    },
+                    "align": {
+                      "type": "string",
+                      "enum": [
+                        "left",
+                        "center",
+                        "right"
+                      ]
+                    },
+                    "valign": {
+                      "type": "string",
+                      "enum": [
+                        "top",
+                        "center",
+                        "baseline",
+                        "bottom"
+                      ]
+                    },
+                    "size": {
+                      "type": "number",
+                      "minimum": 0.55,
+                      "maximum": 160,
+                      "description": "名义字高，默认 5 mm"
+                    },
+                    "color": {
+                      "type": "string",
+                      "pattern": "^#[0-9a-fA-F]{6}$"
+                    },
+                    "style": {
+                      "type": "string",
+                      "enum": [
+                        "natural",
+                        "neat",
+                        "lively"
+                      ]
+                    },
+                    "pen_width": {
+                      "type": "number",
+                      "minimum": 0.025,
+                      "maximum": 8,
+                      "description": "名义笔宽，单位同 size"
+                    },
+                    "variation": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 1.6
+                    },
+                    "spacing": {
+                      "type": "number",
+                      "minimum": -0.1,
+                      "maximum": 0.4
+                    },
+                    "latin_spacing": {
+                      "type": "number",
+                      "minimum": -0.06,
+                      "maximum": 0.18
+                    },
+                    "line_height": {
+                      "type": "number",
+                      "minimum": 1,
+                      "maximum": 5,
+                      "description": "行内轴线间隔的最小字号倍数"
+                    },
+                    "wrap": {
+                      "type": "boolean"
+                    },
+                    "text": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 16000,
+                      "description": "支持行内 $...$、反斜杠圆括号；literal 可禁用。"
+                    },
+                    "literal": {
+                      "type": "boolean"
+                    },
+                    "latex": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 6000,
+                      "description": "整条独立 LaTeX 公式，无需定界符。"
+                    },
+                    "content": {
+                      "type": "array",
+                      "items": {
+                        "anyOf": [
+                          {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 16000
+                          },
+                          {
+                            "type": "object",
+                            "properties": {
+                              "size": {
+                                "type": "number",
+                                "minimum": 0.55,
+                                "maximum": 160,
+                                "description": "名义字高，默认 5 mm"
+                              },
+                              "color": {
+                                "type": "string",
+                                "pattern": "^#[0-9a-fA-F]{6}$"
+                              },
+                              "text": {
+                                "type": "string",
+                                "minLength": 1,
+                                "maxLength": 16000
+                              },
+                              "latex": {
+                                "type": "string",
+                                "minLength": 1,
+                                "maxLength": 6000
+                              }
+                            },
+                            "required": [],
+                            "additionalProperties": false,
+                            "oneOf": [
+                              {
+                                "required": [
+                                  "text"
+                                ]
+                              },
+                              {
+                                "required": [
+                                  "latex"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      "minItems": 1,
+                      "maxItems": 1600
+                    },
+                    "seed": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 4294967295
+                    },
+                    "max_width": {
+                      "type": "number",
+                      "minimum": 0.1,
+                      "maximum": 8000
+                    },
+                    "max_height": {
+                      "type": "number",
+                      "minimum": 0.1,
+                      "maximum": 8000
+                    }
+                  },
+                  "required": [
+                    "x",
+                    "y"
+                  ],
+                  "additionalProperties": false,
+                  "oneOf": [
+                    {
+                      "required": [
+                        "text"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "latex"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "content"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 80,
+                      "pattern": "^[^\\s\\u0000-\\u001f]+$"
+                    },
+                    "x": {
+                      "type": "number",
+                      "minimum": -8000,
+                      "maximum": 8000
+                    },
+                    "y": {
+                      "type": "number",
+                      "minimum": -8000,
+                      "maximum": 8000
+                    },
+                    "align": {
+                      "type": "string",
+                      "enum": [
+                        "left",
+                        "center",
+                        "right"
+                      ]
+                    },
+                    "valign": {
+                      "type": "string",
+                      "enum": [
+                        "top",
+                        "center",
+                        "baseline",
+                        "bottom"
+                      ]
+                    },
+                    "ink_id": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 96
+                    }
+                  },
+                  "required": [
+                    "x",
+                    "y",
+                    "ink_id"
+                  ],
+                  "additionalProperties": false
+                }
+              ]
+            },
+            "minItems": 1,
+            "maxItems": 2500
+          }
+        },
+        "required": [
+          "page",
+          "writes"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 1,
+      "maxItems": 150
+    },
+    "overlap": {
+      "type": "string",
+      "enum": [
+        "warn",
+        "error",
+        "allow"
+      ]
+    }
+  },
+  "required": [
+    "pages"
+  ],
+  "additionalProperties": false
+}

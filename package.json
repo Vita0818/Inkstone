@@ -1,0 +1,24 @@
+{
+  "name": "inkstone",
+  "version": "0.1.0",
+  "description": "Local handwriting compositor for agents. PDF or blank page plus JSON writing instructions.",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "bin": {
+    "inkstone": "./bin/inkstone.mjs"
+  },
+  "scripts": {
+    "start": "node bin/inkstone.mjs serve",
+    "test": "node --test --test-concurrency=1 test/*.test.mjs",
+    "test:model": "node --test --test-concurrency=1 test/model.mjs"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "1.32.2",
+    "ajv": "8.20.0",
+    "katex": "0.19.1",
+    "zod": "4.6.7"
+  }
+}
